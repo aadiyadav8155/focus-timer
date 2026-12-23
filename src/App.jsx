@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import useLocalStorage from './hooks/useLocalStorage.js'
 
-const PRESETS = [1, 2, 5, 10, 25] // minutes
+const PRESETS = [1, 2, 5, 10, 25] 
 const RADIUS = 110
 const CIRCLE = 2 * Math.PI * RADIUS
 
@@ -29,13 +29,12 @@ export default function App() {
 
   const audioRef = useRef(null)
 
-  // 1) Countdown: sirf tab chalega jab isRunning true ho
+  
   useEffect(() => {
     if (!isRunning) return
 
     const tick = () => {
       setTimer((prev) => {
-        // endTime se hisab, taaki background tab me bhi time sahi rahe
         const left = Math.max(0, Math.ceil((prev.endTime - Date.now()) / 1000))
         return left === prev.remaining ? prev : { ...prev, remaining: left }
       })
@@ -43,7 +42,7 @@ export default function App() {
 
     tick()
     const id = setInterval(tick, 200)
-    return () => clearInterval(id) // cleanup
+    return () => clearInterval(id) 
   }, [isRunning, setTimer])
 
   // 2) Time khatam hone par
@@ -64,13 +63,13 @@ export default function App() {
     beep()
   }, [isRunning, timer, taskName, setIsRunning, setHistory])
 
-  // 3) Browser tab ke title me time dikhao
+  
   useEffect(() => {
     document.title = `${format(timer.remaining)} | FocusTimer`
   }, [timer.remaining])
 
   function prepareSound() {
-    // Browser sound tabhi bajata hai jab user ne click kiya ho
+    
     const Audio = window.AudioContext || window.webkitAudioContext
     if (!Audio) return
     audioRef.current ??= new Audio()
